@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Gallery</title>
+<style>
+  :root {
+    --bg-color: #fff;
+    --text-color: #000;
+    --card-bg: #f5f5f5;
+    --card-hover: #e0e0e0;
+  }
+
+  body.dark {
+    --bg-color: #121212;
+    --text-color: #f0f0f0;
+    --card-bg: #1e1e1e;
+    --card-hover: #333;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+
+  .gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 80px 20px 40px;
+  }
+
+  .card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, background-color 0.3s;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    background-color: var(--card-hover);
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .card h3 {
+    margin: 15px 0 10px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle">Toggle Theme</button>
+
+<div class="gallery">
+  <div class="card" style="animation-delay: 0s;">
+    <img src="https://via.placeholder.com/250x150" alt="Product 1">
+    <h3>Product 1</h3>
+    <p>Awesome description here.</p>
+  </div>
+  <div class="card" style="animation-delay: 0.2s;">
+    <img src="https://via.placeholder.com/250x150" alt="Product 2">
+    <h3>Product 2</h3>
+    <p>Awesome description here.</p>
+  </div>
+  <div class="card" style="animation-delay: 0.4s;">
+    <img src="https://via.placeholder.com/250x150" alt="Product 3">
+    <h3>Product 3</h3>
+    <p>Awesome description here.</p>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.querySelector('.theme-toggle');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+  });
+</script>
+
+</body>
+</html>
